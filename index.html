@@ -31,9 +31,14 @@
           <h1>Grow your word power.</h1>
           <p class="intro">Learn each word, find its opposite, then practise on a printable worksheet.</p>
         </div>
-        <div class="hero-doodle" aria-hidden="true">
-          <span>bright</span><span>bold</span><span>brave</span>
-        </div>
+        <aside class="sample-card" aria-label="Example word card">
+          <p class="sample-heading">Nimble <i>adjective</i></p>
+          <p>Quick and light in movement.</p>
+          <dl>
+            <div><dt>Synonym</dt><dd>agile</dd></div>
+            <div><dt>Antonym</dt><dd>clumsy</dd></div>
+          </dl>
+        </aside>
       </header>
 
       <main>
@@ -49,7 +54,7 @@
           </div>
           <div class="actions">
             <button class="secondary-button" id="today-button" type="button">Today</button>
-            <button class="print-button" id="print-button" type="button">
+            <button class="print-button" id="print-button" type="button" disabled>
               <span aria-hidden="true">↧</span> <span id="print-button-label">Print Practice PDF</span>
             </button>
           </div>
@@ -79,7 +84,7 @@
             <p><strong id="progress-count">0 of 10</strong> words learned</p>
           </div>
           <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
-          <p id="source-status" class="source-status" role="status">Loading word details…</p>
+          <p id="source-status" class="source-status" role="status"></p>
         </section>
 
         <section class="instructions">
@@ -91,7 +96,7 @@
           <div><strong>Tick when ready</strong><span>Can you explain it without looking?</span></div>
         </section>
 
-        <section id="word-list" class="word-grid" aria-live="polite" aria-busy="true"></section>
+        <section id="word-list" class="word-grid" aria-live="polite"></section>
 
         <section class="daily-challenge">
           <div>
@@ -109,7 +114,6 @@
 
       <footer>
         <p>Made for curious minds aged 9-11.</p>
-        <p>Live word relationships powered by <a href="https://www.datamuse.com/api/" target="_blank" rel="noreferrer">Datamuse</a>.</p>
       </footer>
     </div>
     <template id="word-card-template">
@@ -129,7 +133,7 @@
           </div>
           <dl class="relations">
             <div><dt>Synonym</dt><dd class="synonyms"></dd></div>
-            <div><dt>Antonym</dt><dd class="antonyms"></dd></div>
+            <div><dt>Antonym or contrast</dt><dd class="antonyms"></dd></div>
           </dl>
           <div class="sentence-space"><span>My sentence</span><i></i><i></i></div>
           <label class="learned-check"><input type="checkbox" /> <span>I know this word</span></label>

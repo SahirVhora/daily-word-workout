@@ -17,7 +17,7 @@ Open <http://127.0.0.1:4321>. No account or API key is required.
 Choose one of the two worksheet versions:
 
 - **Practice** leaves the meaning, synonym and antonym spaces blank.
-- **Answer sheet** displays the matching meanings, synonyms and antonyms for checking afterwards.
+- **Answer sheet** gives each word’s meaning, a synonym, and an antonym or contrasting phrase. Some words, such as *journey*, have no exact opposite.
 
 Use **Print Practice PDF** or **Print Answer PDF**, then choose **Save as PDF** in the browser print window. Printing on A4 at the browser's default scale is recommended.
 
@@ -26,8 +26,7 @@ Use **Print Practice PDF** or **Print Answer PDF**, then choose **Save as PDF** 
 - The word bank is curated locally so an unsuitable random word cannot appear.
 - The date determines the group of ten, so every device gets the same worksheet for a given date.
 - The sequence moves from **Building confidence** to **Stretching further** and then **Word master**.
-- Meanings and relationships are refreshed from the [Datamuse API](https://www.datamuse.com/api/) when online and cached by the browser. The first three days have complete hand-checked offline details; later unavailable entries become guided look-up prompts rather than guessed definitions.
-- Datamuse has announced that API keys will be required from 1 January 2027. The app will continue to work in guided offline mode, but live refresh will require adding a key or replacing the provider before then.
+- Both worksheet versions use bundled vocabulary for the full 30-day cycle. Once the page loads, you can disconnect, change dates and print complete answer sheets.
 
 You can preview a date directly with `?date=YYYY-MM-DD`, for example:
 
@@ -42,7 +41,7 @@ npm test
 npm run test:e2e
 ```
 
-The first command checks date selection and content rules. The second checks the full page on desktop and mobile. End-to-end tests reuse Playwright installed in the parent `education` workspace.
+The first command checks date selection and content rules. The second checks the full page on desktop and mobile. For a fresh checkout, run `npm ci` and `npx playwright install chromium` before running the browser tests.
 
 ## Privacy
 
