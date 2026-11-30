@@ -4,7 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ten new vocabulary words, meanings, synonyms and antonyms every day for children aged 9-11." />
-    <title>Daily Word Workout</title>
+    <title>Daily Word Workout | Vocabulary Practice for Ages 9-11</title>
+<link rel="canonical" href="https://sahirvhora.github.io/daily-word-workout/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Word Workout | Vocabulary Practice for Ages 9-11">
+<meta property="og:description" content="Practise ten words each day. Explore meanings, synonyms and antonyms, then print a practice worksheet or answer sheet.">
+<meta property="og:url" content="https://sahirvhora.github.io/daily-word-workout/">
+<meta property="og:image" content="https://sahirvhora.github.io/daily-word-workout/dashboard-preview.png">
+<meta property="og:image:alt" content="Vocabulary workout with daily words and printable practice">
+<meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -21,11 +29,16 @@
         <div class="hero-copy">
           <p class="eyebrow">10 words · 15 minutes · every day</p>
           <h1>Grow your word power.</h1>
-          <p class="intro">Read them, say them, then make them your own.</p>
+          <p class="intro">Learn each word, find its opposite, then practise on a printable worksheet.</p>
         </div>
-        <div class="hero-doodle" aria-hidden="true">
-          <span>bright</span><span>bold</span><span>brave</span>
-        </div>
+        <aside class="sample-card" aria-label="Example word card">
+          <p class="sample-heading">Nimble <i>adjective</i></p>
+          <p>Quick and light in movement.</p>
+          <dl>
+            <div><dt>Synonym</dt><dd>agile</dd></div>
+            <div><dt>Antonym</dt><dd>clumsy</dd></div>
+          </dl>
+        </aside>
       </header>
 
       <main>
@@ -41,7 +54,7 @@
           </div>
           <div class="actions">
             <button class="secondary-button" id="today-button" type="button">Today</button>
-            <button class="print-button" id="print-button" type="button">
+            <button class="print-button" id="print-button" type="button" disabled>
               <span aria-hidden="true">↧</span> <span id="print-button-label">Print Practice PDF</span>
             </button>
           </div>
@@ -71,7 +84,7 @@
             <p><strong id="progress-count">0 of 10</strong> words learned</p>
           </div>
           <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
-          <p id="source-status" class="source-status" role="status">Loading word details…</p>
+          <p id="source-status" class="source-status" role="status"></p>
         </section>
 
         <section class="instructions">
@@ -83,7 +96,7 @@
           <div><strong>Tick when ready</strong><span>Can you explain it without looking?</span></div>
         </section>
 
-        <section id="word-list" class="word-grid" aria-live="polite" aria-busy="true"></section>
+        <section id="word-list" class="word-grid" aria-live="polite"></section>
 
         <section class="daily-challenge">
           <div>
@@ -101,7 +114,6 @@
 
       <footer>
         <p>Made for curious minds aged 9-11.</p>
-        <p>Live word relationships powered by <a href="https://www.datamuse.com/api/" target="_blank" rel="noreferrer">Datamuse</a>.</p>
       </footer>
     </div>
     <template id="word-card-template">
@@ -121,7 +133,7 @@
           </div>
           <dl class="relations">
             <div><dt>Synonym</dt><dd class="synonyms"></dd></div>
-            <div><dt>Antonym</dt><dd class="antonyms"></dd></div>
+            <div><dt>Antonym or contrast</dt><dd class="antonyms"></dd></div>
           </dl>
           <div class="sentence-space"><span>My sentence</span><i></i><i></i></div>
           <label class="learned-check"><input type="checkbox" /> <span>I know this word</span></label>
