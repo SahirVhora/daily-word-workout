@@ -2,6 +2,10 @@
 
 A calm, child-friendly vocabulary app for ages 9-11. It presents ten new words per calendar day, gradually moves through three difficulty stages, remembers learned words on the device, and formats the activity as an A4 worksheet.
 
+[**Try today’s vocabulary workout**](https://sahirvhora.github.io/daily-word-workout/)
+
+[![Vocabulary workout with daily words and printable practice](dashboard-preview.png)](https://sahirvhora.github.io/daily-word-workout/)
+
 ## Run it
 
 ```bash
