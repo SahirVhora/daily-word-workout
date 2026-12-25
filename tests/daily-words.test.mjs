@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { wordBank, wordDetails } from '../data/words.js';
 import { cleanDefinition, dayNumber, fromISODate, toISODate, uniqueWords, wordsForDate } from '../lib/daily-words.js';
 
 test('the launch date returns the first ten curated words', () => {
@@ -34,5 +35,17 @@ test('every day returns exactly ten non-empty words', () => {
     const result = wordsForDate(date);
     assert.equal(result.words.length, 10);
     assert.equal(new Set(result.words.map(item => item.word)).size, 10);
+  }
+});
+
+test('every scheduled word has a complete bundled answer', () => {
+  assert.deepEqual(new Set(Object.keys(wordDetails)), new Set(wordBank.map(item => item.word)));
+  for (const [word, entry] of Object.entries(wordDetails)) {
+    assert.ok(entry.meaning.trim(), word);
+    assert.ok(entry.part.trim(), word);
+    for (const terms of [entry.synonyms, entry.antonyms]) {
+      assert.ok(Array.isArray(terms) && terms.length > 0, word);
+      assert.ok(terms.every(term => term.trim() && term.toLowerCase() !== word), word);
+    }
   }
 });

@@ -1,5 +1,5 @@
-import { fallbackDetails } from './data/words.js';
-import { cleanDefinition, fromISODate, toISODate, uniqueWords, wordsForDate } from './lib/daily-words.js';
+import { wordDetails } from './data/words.js';
+import { fromISODate, toISODate, wordsForDate } from './lib/daily-words.js';
 
 const elements = {
   date: document.querySelector('#display-date'),
@@ -21,7 +21,6 @@ const elements = {
 };
 
 let selectedDate = new Date();
-let renderToken = 0;
 let worksheetMode = 'practice';
 
 function storageKey(date) {
@@ -42,56 +41,6 @@ function updateProgress(progress) {
   const count = progress.size;
   elements.progressCount.textContent = `${count} of 10`;
   elements.progressBar.style.width = `${count * 10}%`;
-}
-
-function fallbackFor(word) {
-  return fallbackDetails[word] || {
-    part: 'word',
-    meaning: 'Look this word up together, then write a short meaning here.',
-    synonyms: ['find one'],
-    antonyms: ['find one']
-  };
-}
-
-async function fetchJSON(url, timeout = 5000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeout);
-  try {
-    const response = await fetch(url, { signal: controller.signal });
-    if (!response.ok) throw new Error(`Dictionary returned ${response.status}`);
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function fetchDetails(word) {
-  if (fallbackDetails[word]) return fallbackDetails[word];
-  const cacheKey = `daily-word-details:v1:${word}`;
-  try {
-    const cached = localStorage.getItem(cacheKey);
-    if (cached) return JSON.parse(cached);
-  } catch { /* Continue with a live lookup when storage is blocked. */ }
-
-  const encoded = encodeURIComponent(word);
-  const [definitionResult, synonymResult, antonymResult] = await Promise.all([
-    fetchJSON(`https://api.datamuse.com/words?sp=${encoded}&md=dp&max=1`),
-    fetchJSON(`https://api.datamuse.com/words?rel_syn=${encoded}&max=5`),
-    fetchJSON(`https://api.datamuse.com/words?rel_ant=${encoded}&max=5`)
-  ]);
-  const entry = definitionResult[0] || {};
-  const tag = (entry.tags || []).find(value => ['n', 'v', 'adj', 'adv'].includes(value));
-  const parts = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb' };
-  const fallback = fallbackFor(word);
-  const details = {
-    part: parts[tag] || fallback.part,
-    meaning: cleanDefinition(entry.defs?.[0]) || fallback.meaning,
-    synonyms: uniqueWords(synonymResult, word).length ? uniqueWords(synonymResult, word) : fallback.synonyms,
-    antonyms: uniqueWords(antonymResult, word).length ? uniqueWords(antonymResult, word) : fallback.antonyms
-  };
-  try { localStorage.setItem(cacheKey, JSON.stringify(details)); }
-  catch { /* Caching is optional. */ }
-  return details;
 }
 
 function speak(word) {
@@ -156,33 +105,19 @@ function setWorksheetMode(mode) {
   render();
 }
 
-async function render() {
-  const token = ++renderToken;
+function render() {
   const { words, stage, cycleDay, totalDays } = wordsForDate(selectedDate);
   const progress = readProgress(selectedDate);
   elements.date.dateTime = toISODate(selectedDate);
   elements.date.textContent = selectedDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   elements.levelBadge.textContent = stage;
   elements.levelBadge.dataset.level = stage;
-  elements.list.replaceChildren();
-  elements.list.setAttribute('aria-busy', 'true');
-  elements.sourceStatus.textContent = `Day ${cycleDay} of ${totalDays} · Checking the live dictionary…`;
   updateProgress(progress);
 
-  const results = await Promise.all(words.map(async item => {
-    try { return { details: await fetchDetails(item.word), live: true }; }
-    catch { return { details: fallbackFor(item.word), live: false }; }
-  }));
-  if (token !== renderToken) return;
-
-  const fragment = document.createDocumentFragment();
-  words.forEach((item, index) => fragment.append(createCard(item, index, results[index].details, progress)));
-  elements.list.append(fragment);
-  elements.list.setAttribute('aria-busy', 'false');
-  const readyCount = results.filter(result => result.live).length;
-  elements.sourceStatus.textContent = readyCount === 10
-    ? `Day ${cycleDay} of ${totalDays} · Word details ready`
-    : `Day ${cycleDay} of ${totalDays} · Guided offline mode (${readyCount}/10 ready)`;
+  const cards = words.map((item, index) => createCard(item, index, wordDetails[item.word], progress));
+  elements.list.replaceChildren(...cards);
+  elements.sourceStatus.textContent = `Day ${cycleDay} of ${totalDays}`;
+  elements.print.disabled = false;
 }
 
 function changeDay(offset) {

@@ -44,3 +44,26 @@ test('has an A4 print action', async ({ page }) => {
   await page.getByRole('button', { name: /Print Practice PDF/ }).click();
   await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');
 });
+
+test('prints a later answer sheet with ten complete entries after disconnecting', async ({ page, context }) => {
+  await page.goto('/?date=2026-10-10');
+  await expect(page.locator('.word-card')).toHaveCount(10);
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'Next day' }).click();
+  await page.getByRole('button', { name: /Answer sheet/ }).click();
+  await expect(page.locator('.word').first()).toHaveText('acquire');
+
+  await page.evaluate(() => {
+    window.print = () => {
+      const complete = [...document.querySelectorAll('.word-card')].filter(card =>
+        ['.meaning', '.synonyms', '.antonyms'].every(selector => {
+          const text = card.querySelector(selector).textContent.trim();
+          return text && !text.includes('Look this word up') && text !== 'find one';
+        })
+      );
+      document.body.dataset.printedWords = String(complete.length);
+    };
+  });
+  await page.getByRole('button', { name: 'Print Answer PDF' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-printed-words', '10');
+});
